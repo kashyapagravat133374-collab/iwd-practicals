@@ -215,7 +215,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 
 /* ----- Landing page ----- */
-.practical-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 0; margin: 0.6rem auto 0; list-style: none; }
+.practical-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 0; margin: 0.6rem auto 0; list-style: none; }
 .practical-card { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.35rem 1.3rem 1.2rem; height: 100%; transition: transform 0.25s var(--ease), border-color 0.25s; }
 .practical-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
 .practical-num { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; margin: 0; }
