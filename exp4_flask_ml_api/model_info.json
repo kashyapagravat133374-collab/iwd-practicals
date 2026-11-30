@@ -1,0 +1,35 @@
+{
+  "algorithm": "RandomForestClassifier(n_estimators=100, random_state=42)",
+  "features": [
+    "SepalLengthCm",
+    "SepalWidthCm",
+    "PetalLengthCm",
+    "PetalWidthCm"
+  ],
+  "classes": [
+    "Iris-setosa",
+    "Iris-versicolor",
+    "Iris-virginica"
+  ],
+  "train_rows": 120,
+  "test_rows": 30,
+  "test_accuracy": 0.9,
+  "macro_f1": 0.8997,
+  "confusion_matrix": [
+    [
+      10,
+      0,
+      0
+    ],
+    [
+      0,
+      9,
+      1
+    ],
+    [
+      0,
+      2,
+      8
+    ]
+  ]
+}

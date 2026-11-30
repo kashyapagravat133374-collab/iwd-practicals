@@ -1,0 +1,9 @@
+# Direct dependencies of Practical 4 (versions used to train iris_model.pkl).
+# Load the .pkl with the same scikit-learn version it was saved with.
+flask==3.1.3
+joblib==1.6.0
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.9.1
+# for tests/test_api.py
+pytest==9.2.0

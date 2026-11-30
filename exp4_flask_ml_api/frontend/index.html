@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practical 4, Intelligent Web Designing (01AL0501): a frontend for a Flask REST API that serves a Random Forest Iris classifier. By Kashyap Agravat.">
+  <title>Iris Species Predictor | Practical 4 | Kashyap Agravat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070B14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%2322D3EE' stroke-width='1.5'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='12' font-weight='700' fill='%23E8EEF8'%3EKA%3C/text%3E%3C/svg%3E">
+  <script>
+    (() => {
+      let theme = "dark";
+      try {
+        const stored = localStorage.getItem("portfolio-theme");
+        if (stored === "light" || stored === "dark") theme = stored;
+      } catch (error) { theme = "dark"; }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=4.1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <span class="logo">
+        <span class="logo-mark" aria-hidden="true">KA</span>
+        <span class="logo-text">Practical 4 <small>01AL0501</small></span>
+      </span>
+      <div class="header-actions">
+        <span class="api-pill" id="api-pill" data-state="checking" role="status" aria-live="polite">
+          <span class="api-dot" aria-hidden="true"></span><span id="api-pill-text">Checking API…</span>
+        </span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
+          <svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 14.5A7.5 7.5 0 1 1 11 4.5 6 6 0 0 0 18 14.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-intro container" aria-labelledby="page-title">
+      <p class="eyebrow">Practical 4 · Flask REST API serving an ML model</p>
+      <h1 class="page-title" id="page-title">Iris Species Predictor</h1>
+      <p class="page-lead">Enter four flower measurements. The page sends them as JSON to <code class="mono">POST /predict</code>, the Flask backend runs the trained Random Forest model, and the JSON response is shown below.</p>
+    </section>
+
+    <section class="container predictor">
+      <form class="glass-card input-card" id="predict-form" novalidate>
+        <div class="card-head">
+          <h2 class="card-title">Flower measurements</h2>
+          <span class="card-note">centimetres</span>
+        </div>
+
+        <div class="feature-grid">
+          <div class="field">
+            <label for="sepal-length">Sepal length</label>
+            <input id="sepal-length" name="SepalLengthCm" type="number" inputmode="decimal" step="0.1" min="0.1" max="30" placeholder="e.g. 5.1" aria-describedby="sepal-length-hint sepal-length-error" required>
+            <p class="hint" id="sepal-length-hint">Data range 4.3–7.9</p>
+            <p class="error" id="sepal-length-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="sepal-width">Sepal width</label>
+            <input id="sepal-width" name="SepalWidthCm" type="number" inputmode="decimal" step="0.1" min="0.1" max="30" placeholder="e.g. 3.5" aria-describedby="sepal-width-hint sepal-width-error" required>
+            <p class="hint" id="sepal-width-hint">Data range 2.0–4.4</p>
+            <p class="error" id="sepal-width-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="petal-length">Petal length</label>
+            <input id="petal-length" name="PetalLengthCm" type="number" inputmode="decimal" step="0.1" min="0.1" max="30" placeholder="e.g. 1.4" aria-describedby="petal-length-hint petal-length-error" required>
+            <p class="hint" id="petal-length-hint">Data range 1.0–6.9</p>
+            <p class="error" id="petal-length-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="petal-width">Petal width</label>
+            <input id="petal-width" name="PetalWidthCm" type="number" inputmode="decimal" step="0.1" min="0.1" max="30" placeholder="e.g. 0.2" aria-describedby="petal-width-hint petal-width-error" required>
+            <p class="hint" id="petal-width-hint">Data range 0.1–2.5</p>
+            <p class="error" id="petal-width-error" hidden></p>
+          </div>
+        </div>
+
+        <div class="samples" role="group" aria-label="Fill a sample from the faculty guide">
+          <span class="samples-label">Samples</span>
+          <button type="button" class="sample-btn" data-sample="5.1,3.5,1.4,0.2">5.1, 3.5, 1.4, 0.2</button>
+          <button type="button" class="sample-btn" data-sample="6.0,2.9,4.5,1.5">6.0, 2.9, 4.5, 1.5</button>
+          <button type="button" class="sample-btn" data-sample="6.7,3.0,5.2,2.3">6.7, 3.0, 5.2, 2.3</button>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="skip-client-check">
+          <span>Skip browser checks (send the raw input to test the API's own validation)</span>
+        </label>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="predict-btn">Predict</button>
+          <button class="btn btn-ghost" type="reset">Reset</button>
+        </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="output-col">
+        <section class="glass-card result-card" id="result-card" data-state="idle" aria-labelledby="result-title" aria-live="polite">
+          <div class="card-head">
+            <h2 class="card-title" id="result-title">Prediction</h2>
+            <span class="card-note" id="result-meta">No request yet</span>
+          </div>
+          <p class="result-species" id="result-species">—</p>
+          <p class="result-confidence" id="result-confidence">Fill in the measurements and press Predict.</p>
+          <ul class="prob-list" id="prob-list" aria-label="Class probabilities"></ul>
+        </section>
+
+        <section class="glass-card json-card" aria-labelledby="json-title">
+          <div class="card-head">
+            <h2 class="card-title" id="json-title">HTTP exchange</h2>
+            <span class="card-note" id="json-status">—</span>
+          </div>
+          <p class="json-label">Request · <span class="mono">POST /predict</span></p>
+          <pre class="json-box" id="request-json">{}</pre>
+          <p class="json-label">Response</p>
+          <pre class="json-box" id="response-json">{}</pre>
+        </section>
+
+        <section class="glass-card model-card" aria-labelledby="model-title">
+          <h2 class="panel-label" id="model-title">Model · GET /model-info</h2>
+          <dl class="model-grid">
+            <div><dt>Algorithm</dt><dd id="mi-algo">—</dd></div>
+            <div><dt>Test accuracy</dt><dd id="mi-acc">—</dd></div>
+            <div><dt>Train / test rows</dt><dd id="mi-rows">—</dd></div>
+            <div><dt>Macro F1</dt><dd id="mi-f1">—</dd></div>
+          </dl>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Kashyap Agravat (92400193036) · Intelligent Web Designing, 01AL0501 · Marwadi University</span>
+      <span>Flask · scikit-learn · Iris dataset</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=4.1"></script>
+</body>
+</html>
