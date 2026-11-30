@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practical 2, Intelligent Web Designing (01AL0501): a responsive live profile card that updates text from user input with vanilla JavaScript. By Kashyap Agravat.">
+  <title>Live Profile Card | Practical 2 | Kashyap Agravat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070B14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%2322D3EE' stroke-width='1.5'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='12' font-weight='700' fill='%23E8EEF8'%3EKA%3C/text%3E%3C/svg%3E">
+  <script>
+    /* Apply the stored theme before CSS paints (same key as the Practical 1 portfolio). */
+    (() => {
+      let theme = "dark";
+      try {
+        const stored = localStorage.getItem("portfolio-theme");
+        if (stored === "light" || stored === "dark") theme = stored;
+      } catch (error) { theme = "dark"; }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html" aria-label="All practicals">
+        <span class="logo-mark" aria-hidden="true">KA</span>
+        <span class="logo-text">Practical 2 <small>01AL0501</small></span>
+      </a>
+      <div class="header-actions">
+        <a class="header-link" href="../index.html">All practicals</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
+          <svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 14.5A7.5 7.5 0 1 1 11 4.5 6 6 0 0 0 18 14.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-intro container" aria-labelledby="page-title">
+      <p class="eyebrow">Practical 2 · DOM manipulation &amp; events</p>
+      <h1 class="page-title" id="page-title">Live Profile Card</h1>
+      <p class="page-lead">Type in the form and the card on the right updates instantly. Every field is checked as you type, with a character counter and an inline message when something needs fixing.</p>
+    </section>
+
+    <section class="container studio" aria-label="Profile card editor and live preview">
+      <!-- ===== Input form ===== -->
+      <form class="glass-card editor" id="profile-form" novalidate aria-describedby="form-hint">
+        <div class="card-head">
+          <h2 class="card-title">Your details</h2>
+          <span class="card-note" id="form-hint">* required</span>
+        </div>
+
+        <div class="field" data-field="name">
+          <div class="field-top">
+            <label for="name-input">Full name *</label>
+            <span class="counter" id="name-count" aria-hidden="true">0 / 40</span>
+          </div>
+          <input id="name-input" name="name" type="text" autocomplete="name" maxlength="60"
+                 placeholder="e.g. Kashyap Agravat" aria-describedby="name-help name-error" required>
+          <p class="help" id="name-help">Letters, spaces, dot, apostrophe or hyphen. 2 to 40 characters.</p>
+          <p class="error" id="name-error" hidden></p>
+        </div>
+
+        <div class="field" data-field="role">
+          <div class="field-top">
+            <label for="role-input">Role or title</label>
+            <span class="counter" id="role-count" aria-hidden="true">0 / 50</span>
+          </div>
+          <input id="role-input" name="role" type="text" autocomplete="organization-title" maxlength="70"
+                 placeholder="e.g. AI/ML Engineer" aria-describedby="role-help role-error">
+          <p class="help" id="role-help">Optional. Letters, numbers and simple punctuation, up to 50 characters.</p>
+          <p class="error" id="role-error" hidden></p>
+        </div>
+
+        <div class="field" data-field="message">
+          <div class="field-top">
+            <label for="message-input">Short message *</label>
+            <span class="counter" id="message-count" aria-hidden="true">0 / 160</span>
+          </div>
+          <textarea id="message-input" name="message" rows="4" maxlength="200"
+                    placeholder="One or two lines about what you are working on."
+                    aria-describedby="message-help message-error" required></textarea>
+          <div class="meter" aria-hidden="true"><span id="message-meter"></span></div>
+          <p class="help" id="message-help">Up to 160 characters. The symbols &lt; &gt; { } are not allowed.</p>
+          <p class="error" id="message-error" hidden></p>
+        </div>
+
+        <fieldset class="field accent-picker">
+          <legend>Card accent</legend>
+          <div class="swatches">
+            <label class="swatch"><input type="radio" name="accent" value="cyan" checked><span class="swatch-dot" data-accent="cyan"></span>Cyan</label>
+            <label class="swatch"><input type="radio" name="accent" value="violet"><span class="swatch-dot" data-accent="violet"></span>Violet</label>
+            <label class="swatch"><input type="radio" name="accent" value="emerald"><span class="swatch-dot" data-accent="emerald"></span>Emerald</label>
+            <label class="swatch"><input type="radio" name="accent" value="amber"><span class="swatch-dot" data-accent="amber"></span>Amber</label>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="save-btn">Save card</button>
+          <button class="btn btn-ghost" type="button" id="sample-btn">Fill sample</button>
+          <button class="btn btn-ghost" type="reset" id="reset-btn">Reset</button>
+        </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- ===== Live preview ===== -->
+      <div class="preview-col">
+        <p class="panel-label" id="preview-label">Live preview</p>
+        <article class="glass-card profile-card" id="profile-card" data-accent="cyan" aria-labelledby="preview-label">
+          <div class="profile-top">
+            <div class="avatar" aria-hidden="true"><span id="preview-initials">?</span></div>
+            <div class="profile-id">
+              <h2 class="preview-name is-empty" id="preview-name">Your name</h2>
+              <p class="preview-role is-empty" id="preview-role">Your role</p>
+            </div>
+          </div>
+          <p class="preview-message is-empty" id="preview-message">Your message will appear here as you type.</p>
+          <div class="profile-foot">
+            <span class="chip" id="preview-badge">Draft</span>
+            <span class="preview-updated" id="preview-updated">Not saved yet</span>
+          </div>
+        </article>
+
+        <section class="glass-card stats" aria-labelledby="stats-title">
+          <h3 class="panel-label" id="stats-title">Live statistics</h3>
+          <dl class="stats-grid">
+            <div><dt>Characters</dt><dd id="stat-chars">0</dd></div>
+            <div><dt>Words</dt><dd id="stat-words">0</dd></div>
+            <div><dt>Fields valid</dt><dd id="stat-valid">0 / 3</dd></div>
+          </dl>
+          <p class="live-region" id="live-region" aria-live="polite" aria-atomic="true"></p>
+        </section>
+
+        <section class="glass-card event-log" aria-labelledby="log-title">
+          <h3 class="panel-label" id="log-title">DOM event log</h3>
+          <ol class="log-list" id="log-list"></ol>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Kashyap Agravat (92400193036) · Intelligent Web Designing, 01AL0501 · Marwadi University</span>
+      <span>Vanilla HTML, CSS &amp; JavaScript</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
