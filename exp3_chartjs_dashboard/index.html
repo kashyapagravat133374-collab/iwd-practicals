@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practical 3, Intelligent Web Designing (01AL0501): an interactive Chart.js line and bar chart dashboard for a sample sales and orders dataset. By Kashyap Agravat.">
+  <title>Sales &amp; Orders Dashboard | Practical 3 | Kashyap Agravat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070B14'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%2322D3EE' stroke-width='1.5'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='12' font-weight='700' fill='%23E8EEF8'%3EKA%3C/text%3E%3C/svg%3E">
+  <script>
+    /* Apply the stored theme before CSS paints (same key as the Practical 1 portfolio). */
+    (() => {
+      let theme = "dark";
+      try {
+        const stored = localStorage.getItem("portfolio-theme");
+        if (stored === "light" || stored === "dark") theme = stored;
+      } catch (error) { theme = "dark"; }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html" aria-label="All practicals">
+        <span class="logo-mark" aria-hidden="true">KA</span>
+        <span class="logo-text">Practical 3 <small>01AL0501</small></span>
+      </a>
+      <div class="header-actions">
+        <a class="header-link" href="../index.html">All practicals</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
+          <svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 14.5A7.5 7.5 0 1 1 11 4.5 6 6 0 0 0 18 14.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-intro container" aria-labelledby="page-title">
+      <p class="eyebrow">Practical 3 · Data visualisation with Chart.js</p>
+      <h1 class="page-title" id="page-title">Sales &amp; Orders Dashboard</h1>
+      <p class="page-lead">Monthly sales and orders from January to June, shown as a line chart for the trend and a bar chart for month-by-month comparison. Hover a chart for exact values, or click a legend item to hide that series.</p>
+      <p class="dataset-note"><span class="chip">Sample dataset</span> Faculty sample data for Experiment 3 (six months). Not real business figures.</p>
+    </section>
+
+    <section class="container toolbar glass-card" aria-label="Dashboard controls">
+      <div class="segmented" role="radiogroup" aria-label="Dataset shown in the charts" id="dataset-toggle">
+        <span class="segmented-label" id="dataset-label">Dataset</span>
+        <button type="button" role="radio" aria-checked="false" data-view="sales">Sales</button>
+        <button type="button" role="radio" aria-checked="false" data-view="orders">Orders</button>
+        <button type="button" role="radio" aria-checked="true" data-view="both">Both</button>
+      </div>
+      <p class="toolbar-status" id="view-status" aria-live="polite">Showing sales and orders.</p>
+    </section>
+
+    <section class="container stat-grid" aria-label="Summary statistics computed from the dataset">
+      <article class="glass-card stat-card">
+        <p class="stat-label">Total</p>
+        <p class="stat-value" id="stat-total">–</p>
+        <p class="stat-sub" id="stat-total-sub">–</p>
+      </article>
+      <article class="glass-card stat-card">
+        <p class="stat-label">Monthly average</p>
+        <p class="stat-value" id="stat-avg">–</p>
+        <p class="stat-sub" id="stat-avg-sub">–</p>
+      </article>
+      <article class="glass-card stat-card">
+        <p class="stat-label">Best month</p>
+        <p class="stat-value" id="stat-max">–</p>
+        <p class="stat-sub" id="stat-max-sub">–</p>
+      </article>
+      <article class="glass-card stat-card">
+        <p class="stat-label">Growth Jan → Jun</p>
+        <p class="stat-value stat-up" id="stat-growth">–</p>
+        <p class="stat-sub" id="stat-growth-sub">–</p>
+      </article>
+    </section>
+
+    <section class="container chart-grid">
+      <article class="glass-card chart-card" aria-labelledby="line-title">
+        <div class="card-head">
+          <h2 class="card-title" id="line-title">Monthly trend</h2>
+          <span class="card-note">Line chart</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="lineChart" role="img" aria-label="Line chart of monthly sales and orders from January to June. Sales rise from 120 to 240 and orders from 50 to 95, with a small dip in April."></canvas>
+        </div>
+      </article>
+
+      <article class="glass-card chart-card" aria-labelledby="bar-title">
+        <div class="card-head">
+          <h2 class="card-title" id="bar-title">Month-by-month comparison</h2>
+          <span class="card-note">Bar chart</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="barChart" role="img" aria-label="Bar chart comparing sales and orders for each month from January to June."></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section class="container lower-grid">
+      <article class="glass-card table-card" aria-labelledby="table-title">
+        <div class="card-head">
+          <h2 class="card-title" id="table-title">Dataset</h2>
+          <span class="card-note">Sample dataset</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="data-table">
+            <caption class="sr-only">Monthly sales and orders, sample dataset</caption>
+            <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Sales</th>
+                <th scope="col">Orders</th>
+                <th scope="col">Sales / order</th>
+                <th scope="col">Sales vs prev.</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="glass-card chart-card ai-card" aria-labelledby="ai-title">
+        <div class="card-head">
+          <h2 class="card-title" id="ai-title">AI model performance</h2>
+          <span class="card-note">Bar chart</span>
+        </div>
+        <p class="ai-note"><span class="chip">Sample metrics</span> Example values from the faculty Chart.js notes, not from a trained model.</p>
+        <div class="chart-box chart-box-sm">
+          <canvas id="modelChart" role="img" aria-label="Horizontal bar chart of sample model metrics: accuracy 95 percent, precision 92, recall 90, F1-score 91."></canvas>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Kashyap Agravat (92400193036) · Intelligent Web Designing, 01AL0501 · Marwadi University</span>
+      <span>Charts by <a href="https://www.chartjs.org/">Chart.js</a> v4.6.2</span>
+    </div>
+  </footer>
+
+  <!-- Chart.js from the jsDelivr CDN (pinned version, with Subresource Integrity).
+       js/main.js loads the identical local copy in vendor/ if the CDN cannot be reached. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"
+          integrity="sha256-PyiPTyaILCa1iTH7WGqbTzA3C13jjWncAFsL0FsI4RM="
+          crossorigin="anonymous"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
