@@ -20,7 +20,17 @@
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Critical CSS: keeps the page readable and on-theme if the main stylesheet
+       is slow, blocked or served stale. The full styles are in the file below. */
+    html { background: #070b14; color: #e8eef8; color-scheme: dark; }
+    html[data-theme="light"] { background: #eef2f8; color: #0e1626; color-scheme: light; }
+    html[data-theme="light"] a { color: #0e7490; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
+    a { color: #22d3ee; }
+    img, svg, canvas { max-width: 100%; }
+  </style>
+  <link rel="stylesheet" href="css/style.css?v=20261201">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -152,6 +162,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261201"></script>
 </body>
 </html>
