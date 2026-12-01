@@ -12,9 +12,10 @@ from flask_cors import CORS
 
 from config import Config
 from db import make_store
-from routes import core, metrics, sentiment
+from routes import core, image, metrics, sentiment
 from routes.common import error
 from services.sentiment import SentimentModel
+from services.vision import VisionModel
 
 
 def create_app(config=Config, store=None, load_models=True):
@@ -28,10 +29,14 @@ def create_app(config=Config, store=None, load_models=True):
     app.extensions["store"] = store or make_store(config)
     if load_models:
         app.extensions["sentiment_model"] = SentimentModel(config.SENTIMENT_MODEL or None)
+        app.extensions["vision_model"] = VisionModel()
+    # hard cap on the request body; the route gives a friendlier message below it
+    app.config["MAX_CONTENT_LENGTH"] = int((config.MAX_UPLOAD_MB + 1) * 1024 * 1024)
 
     app.register_blueprint(core.bp)
     app.register_blueprint(sentiment.bp)
     app.register_blueprint(metrics.bp)
+    app.register_blueprint(image.bp)
 
     @app.errorhandler(404)
     def not_found(_):
@@ -40,6 +45,10 @@ def create_app(config=Config, store=None, load_models=True):
     @app.errorhandler(405)
     def not_allowed(_):
         return error("Method not allowed for this endpoint", 405)
+
+    @app.errorhandler(413)
+    def too_large(_):
+        return error(f"Image must be at most {config.MAX_UPLOAD_MB:g} MB", 413)
 
     @app.errorhandler(500)
     def server_error(_):
