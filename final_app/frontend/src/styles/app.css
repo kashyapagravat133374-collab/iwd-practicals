@@ -241,3 +241,12 @@ td.num { font-family: var(--font-mono); text-align: right; white-space: nowrap; 
 .dropzone:hover, .dropzone:focus-visible, .dropzone.drag { border-color: var(--accent); outline: none; }
 .dropzone .preview { max-width: 100%; max-height: 22rem; border-radius: var(--radius-sm); object-fit: contain; }
 .select { font: inherit; padding: 0.35rem 0.6rem; border-radius: 0.5rem; border: 1px solid var(--line-strong); background: var(--bg-elevated); color: var(--ink); }
+
+/* Practical 9: voice input */
+.voice-box { margin-top: 0.9rem; }
+.voice-interim { font-style: italic; margin: 0.5rem 0 0; }
+.mic-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--faint); display: inline-block; }
+.mic-dot.on { background: var(--error); box-shadow: 0 0 0 0 var(--error); animation: pulse 1.2s infinite; }
+.btn-rec { border-color: var(--error); color: var(--error); }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--error) 60%, transparent); } 100% { box-shadow: 0 0 0 0.6rem transparent; } }
+@media (prefers-reduced-motion: reduce) { .mic-dot.on { animation: none; } }

@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import { HealthProvider } from "./hooks/useApiHealth";
 import { ThemeContext, useTheme } from "./hooks/useTheme";
+import VoiceInput from "./components/VoiceInput";
 import ImagePage from "./pages/ImagePage";
 import PerformancePage from "./pages/PerformancePage";
 import SentimentPage from "./pages/SentimentPage";
@@ -21,7 +22,7 @@ export default function App() {
       <Navbar links={LINKS} theme={theme} onToggleTheme={toggle} />
       <main id="main" className="container">
         <Routes>
-          <Route path="/" element={<SentimentPage />} />
+          <Route path="/" element={<SentimentPage speech={(props) => <VoiceInput {...props} />} />} />
           <Route path="/image" element={<ImagePage />} />
           <Route path="/performance" element={<PerformancePage />} />
           <Route path="*" element={<p className="result-empty">Page not found.</p>} />
