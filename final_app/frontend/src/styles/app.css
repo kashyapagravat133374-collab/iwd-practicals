@@ -250,3 +250,8 @@ td.num { font-family: var(--font-mono); text-align: right; white-space: nowrap; 
 .btn-rec { border-color: var(--error); color: var(--error); }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--error) 60%, transparent); } 100% { box-shadow: 0 0 0 0.6rem transparent; } }
 @media (prefers-reduced-motion: reduce) { .mic-dot.on { animation: none; } }
+
+/* Practical 12: dashboard */
+.card.feature { display: grid; gap: 0.35rem; color: inherit; text-decoration: none; transition: transform 0.2s var(--ease), border-color 0.2s var(--ease); }
+.card.feature:hover, .card.feature:focus-visible { transform: translateY(-2px); border-color: var(--accent); }
+td.nowrap { white-space: nowrap; }

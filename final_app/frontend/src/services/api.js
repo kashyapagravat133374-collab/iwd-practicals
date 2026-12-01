@@ -59,6 +59,7 @@ export const api = {
     form.append("save", String(save));
     return request("/classify", { method: "POST", formData: form, timeout: 60000 });
   },
+  stats: () => request("/stats"),
   metrics: () => request("/metrics"),
   metric: (id) => request(`/metrics/${encodeURIComponent(id)}`),
 };
