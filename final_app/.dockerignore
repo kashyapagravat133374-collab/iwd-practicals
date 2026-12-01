@@ -1,0 +1,7 @@
+**/node_modules
+**/dist
+**/__pycache__
+**/.env
+backend/tests
+backend/evaluation/data
+samples
