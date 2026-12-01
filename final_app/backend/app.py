@@ -12,7 +12,7 @@ from flask_cors import CORS
 
 from config import Config
 from db import make_store
-from routes import core, sentiment
+from routes import core, metrics, sentiment
 from routes.common import error
 from services.sentiment import SentimentModel
 
@@ -31,6 +31,7 @@ def create_app(config=Config, store=None, load_models=True):
 
     app.register_blueprint(core.bp)
     app.register_blueprint(sentiment.bp)
+    app.register_blueprint(metrics.bp)
 
     @app.errorhandler(404)
     def not_found(_):

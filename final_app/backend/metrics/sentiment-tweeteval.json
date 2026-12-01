@@ -1,0 +1,108 @@
+{
+  "id": "sentiment-tweeteval",
+  "name": "Sentiment (3-class) on TweetEval",
+  "task": "text classification",
+  "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+  "dataset": {
+    "name": "TweetEval - sentiment",
+    "split": "test",
+    "url": "https://huggingface.co/datasets/cardiffnlp/tweet_eval",
+    "note": "Benchmark test split. The model was fine-tuned on the TweetEval sentiment training split, so this is its in-domain held-out test set.",
+    "size": 12284
+  },
+  "labels": [
+    "Negative",
+    "Neutral",
+    "Positive"
+  ],
+  "n_samples": 12284,
+  "accuracy": 0.7218,
+  "macro": {
+    "precision": 0.7187,
+    "recall": 0.7349,
+    "f1": 0.724
+  },
+  "weighted": {
+    "precision": 0.7259,
+    "recall": 0.7218,
+    "f1": 0.7206
+  },
+  "per_class": [
+    {
+      "label": "Negative",
+      "precision": 0.6895,
+      "recall": 0.8066,
+      "f1": 0.7435,
+      "support": 3972
+    },
+    {
+      "label": "Neutral",
+      "precision": 0.7566,
+      "recall": 0.6576,
+      "f1": 0.7036,
+      "support": 5937
+    },
+    {
+      "label": "Positive",
+      "precision": 0.7101,
+      "recall": 0.7406,
+      "f1": 0.7251,
+      "support": 2375
+    }
+  ],
+  "confusion_matrix": [
+    [
+      3204,
+      711,
+      57
+    ],
+    [
+      1372,
+      3904,
+      661
+    ],
+    [
+      71,
+      545,
+      1759
+    ]
+  ],
+  "evaluated_at": "2026-12-01T00:22:40+00:00",
+  "runtime_s": 160.3,
+  "environment": {
+    "python": "3.13.5",
+    "machine": "x86_64"
+  },
+  "confidence_bins": [
+    {
+      "range": "0.0-0.5",
+      "count": 490,
+      "accuracy": 0.4796
+    },
+    {
+      "range": "0.5-0.6",
+      "count": 1823,
+      "accuracy": 0.5518
+    },
+    {
+      "range": "0.6-0.7",
+      "count": 2013,
+      "accuracy": 0.5946
+    },
+    {
+      "range": "0.7-0.8",
+      "count": 2240,
+      "accuracy": 0.6777
+    },
+    {
+      "range": "0.8-0.9",
+      "count": 3057,
+      "accuracy": 0.8057
+    },
+    {
+      "range": "0.9-1.0",
+      "count": 2661,
+      "accuracy": 0.92
+    }
+  ]
+}

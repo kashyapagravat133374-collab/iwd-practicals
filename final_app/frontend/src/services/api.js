@@ -52,4 +52,6 @@ export const api = {
     request("/sentiment", { method: "POST", json: { text, source, save }, signal }),
   predictions: (params = "") => request(`/predictions${params}`),
   deletePrediction: (id) => request(`/predictions/${id}`, { method: "DELETE" }),
+  metrics: () => request("/metrics"),
+  metric: (id) => request(`/metrics/${encodeURIComponent(id)}`),
 };
