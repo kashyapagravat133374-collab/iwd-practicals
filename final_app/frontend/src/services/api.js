@@ -52,6 +52,13 @@ export const api = {
     request("/sentiment", { method: "POST", json: { text, source, save }, signal }),
   predictions: (params = "") => request(`/predictions${params}`),
   deletePrediction: (id) => request(`/predictions/${id}`, { method: "DELETE" }),
+  classify: (file, { topK = 5, save = true } = {}) => {
+    const form = new FormData();
+    form.append("image", file);              // field name expected by Flask
+    form.append("top_k", String(topK));
+    form.append("save", String(save));
+    return request("/classify", { method: "POST", formData: form, timeout: 60000 });
+  },
   metrics: () => request("/metrics"),
   metric: (id) => request(`/metrics/${encodeURIComponent(id)}`),
 };

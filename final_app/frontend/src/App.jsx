@@ -2,11 +2,13 @@ import { Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import { HealthProvider } from "./hooks/useApiHealth";
 import { ThemeContext, useTheme } from "./hooks/useTheme";
+import ImagePage from "./pages/ImagePage";
 import PerformancePage from "./pages/PerformancePage";
 import SentimentPage from "./pages/SentimentPage";
 
 const LINKS = [
   { to: "/", label: "Sentiment" },
+  { to: "/image", label: "Image" },
   { to: "/performance", label: "Performance" },
 ];
 
@@ -20,6 +22,7 @@ export default function App() {
       <main id="main" className="container">
         <Routes>
           <Route path="/" element={<SentimentPage />} />
+          <Route path="/image" element={<ImagePage />} />
           <Route path="/performance" element={<PerformancePage />} />
           <Route path="*" element={<p className="result-empty">Page not found.</p>} />
         </Routes>
