@@ -1,5 +1,9 @@
-"""Health and prediction history endpoints."""
+"""Health, prediction history and dashboard statistics endpoints."""
+from collections import Counter
+
 from flask import Blueprint, current_app, jsonify, request
+
+from db import label_counts
 
 from .common import error
 
@@ -39,3 +43,24 @@ def delete_prediction(item_id):
     if not current_app.extensions["store"].delete(item_id):
         return error("Prediction not found", 404)
     return jsonify({"status": "deleted", "id": item_id})
+
+
+@bp.get("/api/stats")
+def stats():
+    """Live usage numbers for the dashboard (Practical 12), computed from the
+    predictions saved in the database."""
+    items = current_app.extensions["store"].all()
+    sentiment = [d for d in items if d.get("type") == "sentiment"]
+    images = [d for d in items if d.get("type") == "image"]
+    per_day = Counter(str(d.get("created_at", ""))[:10] for d in items)
+    avg = lambda rows: round(sum(r.get("confidence", 0) for r in rows) / len(rows), 4) if rows else None  # noqa: E731
+    return jsonify({
+        "total": len(items),
+        "by_type": {"sentiment": len(sentiment), "image": len(images)},
+        "sentiment_labels": label_counts(sentiment),
+        "sentiment_sources": dict(Counter(d.get("source", "text") for d in sentiment)),
+        "image_labels": dict(Counter(d["label"] for d in images).most_common(8)),
+        "avg_confidence": {"sentiment": avg(sentiment), "image": avg(images)},
+        "per_day": dict(sorted(per_day.items())[-14:]),
+        "storage": current_app.extensions["store"].kind,
+    })
