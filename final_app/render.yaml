@@ -1,0 +1,20 @@
+# Render Blueprint (Practical 10). New > Blueprint > select this repository.
+# Secrets marked "sync: false" are typed in the Render dashboard, never committed.
+services:
+  - type: web
+    name: intelligent-web-app
+    runtime: docker
+    rootDir: final_app
+    dockerfilePath: ./Dockerfile
+    plan: starter            # the models need about 0.4-0.6 GB RAM; see DEPLOYMENT.md
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: MONGO_URI       # MongoDB Atlas connection string
+        sync: false
+      - key: DB_NAME
+        value: ai_fullstack
+      - key: FRONTEND_ORIGIN # only needed if the frontend is hosted elsewhere (e.g. Vercel)
+        sync: false
+      - key: WEB_CONCURRENCY
+        value: "1"
