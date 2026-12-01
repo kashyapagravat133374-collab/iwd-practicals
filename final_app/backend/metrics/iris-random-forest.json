@@ -1,0 +1,108 @@
+{
+  "id": "iris-random-forest",
+  "name": "Iris Random Forest (Practical 4)",
+  "task": "tabular classification",
+  "model": "RandomForestClassifier(n_estimators=100, random_state=42)",
+  "dataset": {
+    "name": "Iris Species (Kaggle schema, UCI data)",
+    "split": "test (20 %, stratified, random_state=42)",
+    "size": 30,
+    "url": "https://www.kaggle.com/datasets/uciml/iris",
+    "note": "Same held-out rows as Practical 4."
+  },
+  "labels": [
+    "Iris-setosa",
+    "Iris-versicolor",
+    "Iris-virginica"
+  ],
+  "n_samples": 30,
+  "accuracy": 0.9,
+  "macro": {
+    "precision": 0.9024,
+    "recall": 0.9,
+    "f1": 0.8997
+  },
+  "weighted": {
+    "precision": 0.9024,
+    "recall": 0.9,
+    "f1": 0.8997
+  },
+  "per_class": [
+    {
+      "label": "Iris-setosa",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 10
+    },
+    {
+      "label": "Iris-versicolor",
+      "precision": 0.8182,
+      "recall": 0.9,
+      "f1": 0.8571,
+      "support": 10
+    },
+    {
+      "label": "Iris-virginica",
+      "precision": 0.8889,
+      "recall": 0.8,
+      "f1": 0.8421,
+      "support": 10
+    }
+  ],
+  "confusion_matrix": [
+    [
+      10,
+      0,
+      0
+    ],
+    [
+      0,
+      9,
+      1
+    ],
+    [
+      0,
+      2,
+      8
+    ]
+  ],
+  "evaluated_at": "2026-12-01T00:20:49+00:00",
+  "runtime_s": 0.0,
+  "environment": {
+    "python": "3.13.5",
+    "machine": "x86_64"
+  },
+  "confidence_bins": [
+    {
+      "range": "0.0-0.5",
+      "count": 0,
+      "accuracy": null
+    },
+    {
+      "range": "0.5-0.6",
+      "count": 2,
+      "accuracy": 0.0
+    },
+    {
+      "range": "0.6-0.7",
+      "count": 0,
+      "accuracy": null
+    },
+    {
+      "range": "0.7-0.8",
+      "count": 0,
+      "accuracy": null
+    },
+    {
+      "range": "0.8-0.9",
+      "count": 2,
+      "accuracy": 1.0
+    },
+    {
+      "range": "0.9-1.0",
+      "count": 26,
+      "accuracy": 0.9615
+    }
+  ]
+}

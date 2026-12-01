@@ -1,22 +1,26 @@
 import { Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import { HealthProvider } from "./hooks/useApiHealth";
-import { useTheme } from "./hooks/useTheme";
+import { ThemeContext, useTheme } from "./hooks/useTheme";
+import PerformancePage from "./pages/PerformancePage";
 import SentimentPage from "./pages/SentimentPage";
 
 const LINKS = [
   { to: "/", label: "Sentiment" },
+  { to: "/performance", label: "Performance" },
 ];
 
 export default function App() {
   const { theme, toggle } = useTheme();
   return (
+    <ThemeContext.Provider value={theme}>
     <HealthProvider>
       <a className="skip-link" href="#main">Skip to main content</a>
       <Navbar links={LINKS} theme={theme} onToggleTheme={toggle} />
       <main id="main" className="container">
         <Routes>
           <Route path="/" element={<SentimentPage />} />
+          <Route path="/performance" element={<PerformancePage />} />
           <Route path="*" element={<p className="result-empty">Page not found.</p>} />
         </Routes>
       </main>
@@ -27,5 +31,6 @@ export default function App() {
         </div>
       </footer>
     </HealthProvider>
+    </ThemeContext.Provider>
   );
 }
