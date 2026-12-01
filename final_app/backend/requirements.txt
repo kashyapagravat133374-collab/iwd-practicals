@@ -1,0 +1,11 @@
+# Backend of the Intelligent Web App (Python 3.13, CPU only).
+# Install torch/torchvision first from the CPU index:
+#   pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+Flask==3.1.3
+flask-cors==6.0.5
+pymongo==4.20.2
+python-dotenv==1.2.1
+transformers==5.24.1
+Pillow==13.0.0
+gunicorn==27.0.1
+pytest==9.2.0

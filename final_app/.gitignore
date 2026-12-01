@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.env
+# Node / build output
+node_modules/
+frontend/dist/
+# Models are downloaded at run time (Hugging Face / torchvision cache)
+hf_cache/
+*.pt
+*.pth
+*.safetensors
+# Evaluation datasets are downloaded by the evaluation scripts
+backend/evaluation/data/
